@@ -7,43 +7,52 @@
 <meta name="claude:search" content="Portofolio Ahmad Nur Dzaky, mahasiswa Informatika Universitas Budi Luhur yang tertarik pada AI dan pengolahan data teks. Memuat proyek crawling data Twitter tentang kebakaran hutan, keahlian, sertifikasi, minat, dan kontak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --paper: #f5f1ea;
-    --ink: #1d1b17;
-    --muted: #6b655a;
-    --line: #d9d2c3;
-    --card: #fbf9f4;
-    --accent: #b5532c;
-    --accent-soft: #f0dccd;
-    --serif: "Fraunces", Georgia, serif;
+    --paper: #eef2f7;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --card: #ffffff;
+    --accent: #4f46e5;
+    --accent2: #0ea5e9;
+    --accent-soft: #e0e7ff;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Space Grotesk", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --grad: linear-gradient(120deg, var(--accent), var(--accent2));
+    --radius: 16px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --paper: #14130f;
-      --ink: #efe9dc;
-      --muted: #a39b8a;
-      --line: #35322a;
-      --card: #1c1b16;
-      --accent: #e08a5f;
-      --accent-soft: #3a2a20;
+      --paper: #0b1020;
+      --ink: #e6ebf5;
+      --muted: #94a3b8;
+      --line: #1e2a44;
+      --card: #121a2e;
+      --accent: #818cf8;
+      --accent2: #38bdf8;
+      --accent-soft: #1e2550;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #14130f;
-    --ink: #efe9dc;
-    --muted: #a39b8a;
-    --line: #35322a;
-    --card: #1c1b16;
-    --accent: #e08a5f;
-    --accent-soft: #3a2a20;
+    --paper: #0b1020;
+    --ink: #e6ebf5;
+    --muted: #94a3b8;
+    --line: #1e2a44;
+    --card: #121a2e;
+    --accent: #818cf8;
+    --accent2: #38bdf8;
+    --accent-soft: #1e2550;
   }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -54,111 +63,144 @@
     font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
   }
   body::before {
     content: "";
-    position: fixed;
-    inset: 0;
-    background-image: radial-gradient(var(--line) 1px, transparent 1px);
-    background-size: 22px 22px;
-    opacity: 0.35;
+    position: fixed; inset: 0;
+    background-image: radial-gradient(color-mix(in srgb, var(--line) 80%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -2;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 90% 4%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 40%),
+      radial-gradient(circle at 4% 92%, color-mix(in srgb, var(--accent2) 22%, transparent), transparent 38%),
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%);
     pointer-events: none;
     z-index: -1;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
 
   /* Hero */
   .hero {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 48px;
+    gap: 56px;
     align-items: start;
-    padding: 88px 0 64px;
+    padding: 96px 0 72px;
   }
   .eyebrow {
+    display: inline-block;
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.08em;
-    color: var(--accent);
     text-transform: uppercase;
-    margin: 0 0 18px;
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    margin: 0 0 22px;
   }
   h1 {
     font-family: var(--serif);
     font-weight: 700;
-    font-variation-settings: "opsz" 144;
-    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
     line-height: 1.02;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     margin: 0 0 22px;
+    background: linear-gradient(115deg, var(--ink) 20%, var(--accent) 65%, var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .lede { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
   .meta {
     display: flex; flex-wrap: wrap; gap: 8px 18px;
     font-family: var(--mono); font-size: 0.8rem; color: var(--muted);
   }
-  .meta span::before { content: "/ "; color: var(--accent); }
-  .portrait {
-    position: relative;
-    width: 232px; height: 280px;
-    flex-shrink: 0;
-  }
+  .meta span::before { content: "/ "; color: var(--accent2); }
+
+  .portrait { position: relative; width: 232px; height: 280px; flex-shrink: 0; }
   .portrait::after {
     content: "";
     position: absolute; inset: 12px -12px -12px 12px;
-    border: 1.5px solid var(--accent);
-    border-radius: 999px 999px 18px 18px;
+    border: 1.5px solid var(--accent2);
+    border-radius: 999px 999px 22px 22px;
     z-index: 0;
   }
   .portrait-frame {
     position: relative; z-index: 1;
     width: 100%; height: 100%;
-    border-radius: 999px 999px 18px 18px;
+    border-radius: 999px 999px 22px 22px;
     overflow: hidden;
     background: var(--card);
     border: 1px solid var(--line);
+    box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--accent) 70%, transparent);
   }
   .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; display: block; }
 
   /* Sections */
-  section { padding: 56px 0 8px; border-top: 1px solid var(--line); }
-  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
-  .sec-num { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+  section { padding: 64px 0 8px; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .sec-head::after {
+    content: ""; flex: 1; height: 1px; margin-left: 8px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .sec-num {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+    padding: 3px 9px; border-radius: 6px;
+    background: var(--grad); color: #fff;
+  }
   h2 {
     font-family: var(--serif);
     font-weight: 600;
-    font-size: 1.8rem;
-    letter-spacing: -0.01em;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
     margin: 0;
   }
   p { margin: 0 0 14px; }
-  .about { font-size: 1.05rem; max-width: 680px; }
+  .about { font-size: 1.06rem; max-width: 680px; color: var(--ink); }
 
-  /* Projects */
-  .project {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 28px;
+  /* Glass cards */
+  .project, .skill, .slide {
+    position: relative; overflow: hidden;
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    border-radius: var(--radius);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
-  .project:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: 0 14px 30px -18px rgba(0,0,0,0.35);
+  .project::before, .slide::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--grad);
   }
+  .project:hover, .skill:hover, .slide:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  /* Projects */
+  .project { padding: 30px; }
   .project-label {
-    font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
-    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+    display: inline-block; margin: 0 0 12px;
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); padding: 3px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
   }
   .project h3 {
-    font-family: var(--serif); font-size: 1.4rem; font-weight: 600;
-    line-height: 1.25; margin: 0 0 12px;
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 600;
+    line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em;
   }
   .result {
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--accent2);
     padding: 6px 0 6px 14px;
     color: var(--muted);
     margin: 18px 0 0;
@@ -168,55 +210,95 @@
   .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0 0; }
   .tags li {
     font-family: var(--mono); font-size: 0.78rem;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: var(--accent-soft);
+    padding: 5px 11px; border-radius: 8px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
     color: var(--ink);
+    transition: transform 0.2s ease;
   }
+  .tags li:hover { transform: translateY(-2px); }
 
   /* Skills */
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .skill {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px;
-    background: var(--card);
-  }
+  .skill { padding: 22px; }
   .skill h3 {
-    font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
-    color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px;
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent2); margin: 0 0 10px;
   }
   .skill p { margin: 0; color: var(--ink); }
 
-  /* Education & certificates */
-  .item {
-    display: grid; grid-template-columns: 1fr; gap: 4px;
-    padding: 20px 0; border-bottom: 1px solid var(--line);
-  }
+  /* Education list */
+  .item { padding: 20px 0; border-bottom: 1px solid var(--line); }
   .item:last-child { border-bottom: 0; }
-  .item h3 { font-family: var(--serif); font-size: 1.2rem; margin: 0; font-weight: 600; }
+  .item h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin: 0 0 4px; }
   .item .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
-  .item a { color: var(--accent); text-underline-offset: 3px; }
+
+  /* Certificate slider */
+  .slider { position: relative; }
+  .slides {
+    display: flex; gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; scrollbar-width: none;
+    padding: 4px 2px 12px;
+  }
+  .slides::-webkit-scrollbar { display: none; }
+  .slide {
+    flex: 0 0 100%; scroll-snap-align: start;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    min-height: 220px; padding: 26px;
+  }
+  .slide h3 { font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; margin: 8px 0 0; }
+  .slide .sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .slide a { font-weight: 500; text-underline-offset: 3px; }
+  .cert-tag {
+    display: inline-block; margin: 0;
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); padding: 3px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  @media (min-width: 700px) { .slide { flex: 0 0 calc(50% - 8px); } }
+  .slider-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+  .nav-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font-size: 1.1rem; cursor: pointer; transition: all 0.2s ease;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 999px; padding: 0; border: 0;
+    background: var(--line); cursor: pointer; transition: all 0.25s ease;
+  }
+  .dot.active { width: 24px; background: var(--grad); }
 
   /* Career */
-  .career { font-family: var(--serif); font-size: 1.4rem; line-height: 1.5; max-width: 680px; margin: 0; }
+  .career {
+    font-family: var(--serif); font-size: 1.35rem; line-height: 1.5;
+    max-width: 680px; margin: 28px 0 0;
+    padding: 14px 20px;
+    border-left: 4px solid;
+    border-image: linear-gradient(var(--accent), var(--accent2)) 1;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 75%);
+    border-radius: 0 12px 12px 0;
+  }
 
   /* Contact */
-  .contact { display: grid; gap: 14px; }
+  .contact { display: flex; flex-direction: column; }
   .contact-row {
     display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    padding: 14px 0; border-bottom: 1px solid var(--line);
+    padding: 16px 0; border-bottom: 1px solid var(--line);
   }
   .contact-row:last-child { border-bottom: 0; }
-  .contact-row .k { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .contact-row a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
-  .contact-row a:hover { color: var(--accent); }
+  .contact-row .k { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-row a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent2); padding-bottom: 1px; }
+  .contact-row a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   .placeholder { color: var(--muted); font-style: italic; }
 
   footer {
-    padding: 48px 0 56px;
+    margin-top: 64px; padding: 40px 0 56px;
+    border-top: 1px solid var(--line);
     font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
-    border-top: 1px solid var(--line); margin-top: 56px;
   }
 
   /* Entrance animation */
@@ -229,7 +311,7 @@
   section { animation: rise 0.8s ease both; }
 
   @media (max-width: 680px) {
-    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 0 48px; }
     .portrait { width: 200px; height: 240px; margin: 0 auto; }
     h1 { font-size: 2.5rem; }
     .contact-row { flex-direction: column; gap: 4px; }
@@ -240,8 +322,8 @@
   }
   @media print {
     body { background: #fff; color: #000; }
-    body::before { display: none; }
-    .project, .skill { box-shadow: none; }
+    body::before, body::after { display: none; }
+    .project, .skill, .slide { box-shadow: none; backdrop-filter: none; }
   }
 </style>
 </head>
@@ -307,14 +389,55 @@
       <p class="sub">Semester 5 &middot; Peminatan: Artificial Intelligence for Text Data</p>
     </div>
     <div class="item">
-      <h3>Siswa Tersertifikasi Gemini</h3>
-      <p class="sub">Penerbit: Google for Education &middot; Diterbitkan 11/05/2026 &middot; Berlaku sampai 12/05/2029</p>
-      <p class="sub" style="margin-top:8px"><a href="Sertif_gemini.pdf" target="_blank" rel="noopener">Lihat sertifikat &rarr;</a></p>
+      <h3>SMK Negeri 2 Tangerang Selatan</h3>
+      <p class="sub">Jurusan Teknik Elektronika Industri</p>
+    </div>
+    <div class="item">
+      <h3>SMP Yapia Pondok Aren</h3>
+      <p class="sub">Sekolah Menengah Pertama</p>
+    </div>
+  </section>
+
+
+  <section id="sertifikasi">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Sertifikasi</h2></div>
+    <div class="slider">
+      <div class="slides">
+    <article class="slide">
+      <div>
+        <p class="cert-tag">Google for Education</p>
+        <h3>Siswa Tersertifikasi Gemini</h3>
+      </div>
+      <p class="sub">Diterbitkan 11/05/2026 &middot; Berlaku sampai 12/05/2029</p>
+      <a href="Sertif_gemini.pdf" target="_blank" rel="noopener">Lihat sertifikat &rarr;</a>
+    </article>
+    <article class="slide">
+      <div>
+        <p class="cert-tag">Zenith Academy</p>
+        <h3>Certificate of Completion: Hands-on Tableau Fundamentals</h3>
+      </div>
+      <p class="sub">Indonesian Vizz Idol Competition &middot; 20 Juni 2025</p>
+      <a href="sertif_tableau.jpg" target="_blank" rel="noopener">Lihat sertifikat &rarr;</a>
+    </article>
+    <article class="slide">
+      <div>
+        <p class="cert-tag">Universitas Budi Luhur</p>
+        <h3>One Day Kebudiluhuran</h3>
+      </div>
+      <p class="sub">Peserta &middot; Pusat Pengembangan Kebudiluhuran &middot; 03 Januari 2025</p>
+      <a href="sertif_kebudiluhuran.pdf" target="_blank" rel="noopener">Lihat sertifikat &rarr;</a>
+    </article>
+      </div>
+      <div class="slider-nav">
+        <button type="button" class="nav-btn" data-dir="-1" aria-label="Sertifikat sebelumnya">&larr;</button>
+        <div class="dots"></div>
+        <button type="button" class="nav-btn" data-dir="1" aria-label="Sertifikat berikutnya">&rarr;</button>
+      </div>
     </div>
   </section>
 
   <section id="minat">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Minat &amp; Tujuan Karier</h2></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Minat &amp; Tujuan Karier</h2></div>
     <ul class="tags" style="margin-top:0">
       <li>Artificial Intelligence</li>
       <li>Natural Language Processing</li>
@@ -328,7 +451,7 @@
   </section>
 
   <section id="kontak">
-    <div class="sec-head"><span class="sec-num">06</span><h2>Kontak</h2></div>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Kontak</h2></div>
     <div class="contact">
       <div class="contact-row"><span class="k">Email</span><a href="mailto:ahmadnurdzakyy27@gmail.com">ahmadnurdzakyy27@gmail.com</a></div>
       <div class="contact-row"><span class="k">GitHub</span><a href="https://github.com/AhmadNurDzakyy">github.com/AhmadNurDzakyy</a></div>
@@ -338,5 +461,38 @@
 
   <footer>Ahmad Nur Dzaky &middot; Portofolio</footer>
 </div>
+<script>
+(function () {
+  var slider = document.querySelector('.slides');
+  if (!slider) return;
+  var slides = slider.children;
+  var dotsWrap = document.querySelector('.dots');
+  var prev = document.querySelector('[data-dir="-1"]');
+  var next = document.querySelector('[data-dir="1"]');
+  function step() { return slides[0] ? slides[0].getBoundingClientRect().width + 16 : 0; }
+  function current() { return step() ? Math.round(slider.scrollLeft / step()) : 0; }
+  var dots = [];
+  for (var i = 0; i < slides.length; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot';
+    b.setAttribute('aria-label', 'Sertifikat ' + (i + 1));
+    b.addEventListener('click', (function (idx) {
+      return function () { slider.scrollTo({ left: idx * step(), behavior: 'smooth' }); };
+    })(i));
+    dotsWrap.appendChild(b);
+    dots.push(b);
+  }
+  function update() {
+    var c = Math.min(current(), slides.length - 1);
+    dots.forEach(function (d, j) { d.classList.toggle('active', j === c); });
+  }
+  prev.addEventListener('click', function () { slider.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { slider.scrollBy({ left: step(), behavior: 'smooth' }); });
+  slider.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 </body>
 </html>
